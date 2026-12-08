@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Для тебя ❤️</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Секция 1: Пин-код -->
+  <section class="slide active" id="slide1">
+    <div class="content">
+      <h1 class="question">Когда мы начали встречаться?</h1>
+      <p class="hint">Введи день, месяц и год</p>
+      <div class="pin-container">
+        <input type="number" id="day" placeholder="ДД" min="1" max="31" maxlength="2">
+        <span>.</span>
+        <input type="number" id="month" placeholder="ММ" min="1" max="12" maxlength="2">
+        <span>.</span>
+        <input type="number" id="year" placeholder="ГГГГ" min="2000" max="2100" maxlength="4">
+      </div>
+      <p class="error" id="errorMsg"></p>
+      <button onclick="checkPin()">Проверить</button>
+    </div>
+  </section>
+
+  <!-- Секция 2: Календарь -->
+  <section class="slide" id="slide2">
+    <div class="content">
+      <h1>Верно! 💖</h1>
+      <p class="subtitle">В этот день ты стала для меня больше чем родной</p>
+      <div class="calendar" id="calendar"></div>
+      <button onclick="nextSlide(3)">Продолжить</button>
+    </div>
+  </section>
+
+  <!-- Секция 3: Счётчик -->
+  <section class="slide" id="slide3">
+    <div class="content">
+      <h1>Ровно</h1>
+      <div class="counter" id="counter">0</div>
+      <h1>дней мы вместе</h1>
+      <p class="subtitle">и это только начало...</p>
+      <button onclick="nextSlide(4)">Смотреть далее</button>
+    </div>
+  </section>
+
+  <!-- Секция 4: Игра-замок -->
+  <section class="slide" id="slide4">
+    <div class="content">
+      <h1>Разблокируй замочек 🔒</h1>
+      <p class="subtitle">Сколько дней мы вместе?</p>
+      <input type="number" id="lockInput" class="lock-input" placeholder="Введи число">
+      <p class="error" id="lockError"></p>
+      <button onclick="checkLock()">Открыть</button>
+      <button id="lockNextBtn" class="hidden" onclick="nextSlide(5)">Далее</button>
+    </div>
+  </section>
+
+  <!-- Секция 5: Письмо -->
+<section class="slide" id="slide5">
+    <div class="content letter">
+      <h1 class="letter-title">Моей любимой ❤️</h1>
+      <div class="letter-scroll">
+        <p class="letter-text">
+          Привет, моя любовь, пишу тебе письмо.<br><br>
+  
+          Когда я тебя увидел, я понял, что влюбился, и это была любовь с первого взгляда. Не понимая того, чем ты меня так зацепила. Но я по уши влюбился в твой взгляд, в твою улыбку, твои волосы, твой смех, хахах, да так можно вечность перечислять, но твоя доброта и душа незаменимы, ты самая добрая и лучшая из людей, с которыми я когда-либо имел дело. И больше я счастлив с того, что твои глаза смотрят на меня влюблённым взглядом, я становлюсь самым счастливым человеком на свете, когда доставляю тебе смех и улыбку. Ты стала для меня чем-то большим, даже не знаю, как описать это. Ты стала моей, стала частью жизни, частью меня. Заменила мне воздух, огонь, солнце и луну. Ты мой лучик, моё солнышко, которое греет меня, моё сердце и душу, вход в которую тебе всегда открыт. Ты стала мне спокойствием, свободой, глотком той жизни, о которой может мечтать каждый. И не устану я повторять это. Мы прошли такой путь, проходим и очень надеюсь будем проходить и сможем пройти несмотря на все преграды и трудности. Как бы тяжело не было, я хочу оставаться с тобой. С того самого дня, когда я встретил тебя, я клянусь: ни пришло ни дня, когда я не думал о тебе. Ты стала музой моей жизни, вдохновением, мотивацией, целью, мечтой и всем-всем прекрасным, что есть в этом мире. Я тобой очень горжусь, моя душа кричит о тебе слова гордости. Ты седьмое чудо света. Да что там седьмое, лично мне ты заменяешь все чудеса света в мире. А также ты очень красива и внешне, и душевно. Я красивых людей, как ты, нигде не встречал, и это один из поводов для гордости тобой). Мы будто два режиссёра, и я очень надеюсь, мы сможем снять своё кино. Ты моя радость каждого дня, моё счастье и жизнь моя. Я тебя очень сильно люблю, солнышко. Надеюсь, когда-нибудь мы откроем это письмо вместе и прочитаем его ещё разок. Я тебя очень-очень сильно люблю, моя дорогая.<br><br>
+          Крепко обнимаю, целую и дарю тебе этот сайтик от всего сердца своего) 💌
+        </p>
+      </div>
+      <p class="heart">❤️</p>
+    </div>
+  </section>
+  <a class="timecode-btn" href="https://disk.yandex.ru/i/PpmbWGNxWnV6_Q" target="_blank" rel="noopener">🎬 Тайм-код</a>
+
+  <script src="script.js"></script>
+</body>
+</html>

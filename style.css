@@ -1,0 +1,436 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffeef5 0%, #ffd9e8 50%, #ffc4dd 100%);
+    min-height: 100vh;
+    overflow: hidden;
+    color: #5a2a3a;
+  }
+  
+  .slide {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    transform: translateY(30px);
+    padding: 20px;
+  }
+  
+  .slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  
+  .content {
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 50px 35px;
+    box-shadow: 0 20px 60px rgba(255, 105, 150, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+  }
+  
+  h1 {
+    font-size: 1.9rem;
+    color: #d6336c;
+    margin-bottom: 15px;
+    font-weight: 600;
+  }
+  
+  .subtitle {
+    font-size: 1.05rem;
+    color: #8b4a5f;
+    margin-bottom: 25px;
+    line-height: 1.5;
+  }
+  
+  .hint {
+    color: #b06a85;
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+  }
+  
+  /* Пин-код */
+  .pin-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  
+  .pin-container input {
+    width: 70px;
+    height: 70px;
+    text-align: center;
+    font-size: 1.6rem;
+    border: 2px solid #ffb3d1;
+    border-radius: 15px;
+    background: #fff;
+    color: #d6336c;
+    font-weight: 600;
+    outline: none;
+    transition: all 0.3s;
+  }
+  
+  .pin-container input:focus {
+    border-color: #ff69b4;
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.4);
+    transform: scale(1.05);
+  }
+  
+  .pin-container input::-webkit-outer-spin-button,
+  .pin-container input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  
+  .pin-container span {
+    font-size: 2rem;
+    color: #d6336c;
+    font-weight: bold;
+  }
+  
+  /* Кнопка */
+  button {
+    padding: 15px 45px;
+    font-size: 1.05rem;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff69b4, #ff2e88);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(255, 46, 136, 0.4);
+    font-family: 'Poppins', sans-serif;
+    margin-top: 10px;
+  }
+  
+  button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(255, 46, 136, 0.6);
+  }
+  
+  button:active {
+    transform: translateY(0);
+  }
+  
+  .error {
+    color: #e63946;
+    font-size: 0.9rem;
+    min-height: 22px;
+    margin-bottom: 10px;
+  }
+  
+  .hidden {
+    display: none;
+  }
+  
+  /* Календарь */
+  .calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    max-width: 320px;
+    margin: 0 auto 25px;
+  }
+  
+  .calendar .day-name {
+    font-weight: 600;
+    color: #d6336c;
+    font-size: 0.85rem;
+    padding: 5px;
+  }
+  
+  .calendar .day {
+    padding: 8px 0;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    color: #5a2a3a;
+  }
+  
+  .calendar .day.heart-day {
+    background: linear-gradient(135deg, #ff2e88, #ff69b4);
+    color: white;
+    font-weight: 700;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(255, 46, 136, 0.5);
+    animation: pulse 2s infinite;
+  }
+  
+  .calendar .day.heart-day::after {
+    content: '❤';
+    position: absolute;
+    top: -6px;
+    right: -4px;
+    font-size: 1rem;
+    color: #ff2e88;
+    text-shadow: 0 0 5px white;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+  
+  /* Счётчик */
+  .counter {
+    font-size: 5rem;
+    font-weight: 700;
+    color: #ff2e88;
+    text-shadow: 0 5px 20px rgba(255, 46, 136, 0.3);
+    margin: 10px 0;
+    line-height: 1;
+  }
+  
+  /* Замок */
+  .lock-input {
+    width: 200px;
+    padding: 18px;
+    font-size: 1.8rem;
+    text-align: center;
+    border: 2px solid #ffb3d1;
+    border-radius: 15px;
+    background: #fff;
+    color: #d6336c;
+    font-weight: 600;
+    outline: none;
+    margin-bottom: 15px;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s;
+  }
+  
+  .lock-input:focus {
+    border-color: #ff69b4;
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.4);
+  }
+  
+  .lock-input::-webkit-outer-spin-button,
+  .lock-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  
+  /* Письмо */
+  .letter {
+    background: rgba(255, 250, 240, 0.9);
+    border: 2px dashed #ffb3d1;
+  }
+  
+  .letter-title {
+    font-family: 'Marck Script', cursive;
+    font-size: 2.8rem;
+    color: #d6336c;
+    margin-bottom: 20px;
+  }
+  
+  .letter-text {
+    font-family: 'Marck Script', cursive;
+    font-size: 1.6rem;
+    line-height: 1.7;
+    color: #5a2a3a;
+  }
+  
+  .heart {
+    font-size: 3rem;
+    margin-top: 20px;
+    animation: pulse 1.5s infinite;
+  }
+  
+  /* Мобильная адаптация */
+  @media (max-width: 500px) {
+    .content { padding: 35px 20px; }
+    h1 { font-size: 1.5rem; }
+    .pin-container input { width: 60px; height: 60px; font-size: 1.3rem; }
+    .counter { font-size: 3.5rem; }
+    .letter-title { font-size: 2rem; }
+    .letter-text { font-size: 1.3rem; }
+  }
+
+  /* Обновлённые стили для длинного письма */
+
+/* Разрешаем скролл только на слайде с письмом */
+#slide5 {
+    overflow-y: auto;
+    align-items: flex-start;
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+  
+  #slide5 .content.letter {
+    margin: auto;
+    max-height: none;
+  }
+  
+  /* Прокручиваемая область письма */
+  .letter-scroll {
+    max-height: 55vh;
+    overflow-y: auto;
+    padding: 0 15px 20px;
+    margin-bottom: 15px;
+    text-align: left;
+    scrollbar-width: thin;
+    scrollbar-color: #ffb3d1 transparent;
+  }
+  
+  .letter-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .letter-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .letter-scroll::-webkit-scrollbar-thumb {
+    background: #ffb3d1;
+    border-radius: 10px;
+  }
+  
+  .letter-text {
+    font-family: 'Marck Script', cursive;
+    font-size: 1.35rem;
+    line-height: 1.8;
+    color: #5a2a3a;
+    text-align: justify;
+  }
+  
+  .letter-title {
+    font-size: 2.4rem;
+    margin-bottom: 15px;
+  }
+  
+  /* Мобильная адаптация для письма */
+  @media (max-width: 500px) {
+    .letter-scroll { max-height: 50vh; }
+    .letter-text { font-size: 1.15rem; }
+    .letter-title { font-size: 1.9rem; }
+  }
+
+  /* ==== Кнопка Тайм-код ==== */
+.timecode-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  padding: 12px 22px;
+  font-size: 0.95rem;
+  background: linear-gradient(135deg, #d6336c, #ff2e88);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  box-shadow: 0 8px 25px rgba(255, 46, 136, 0.45);
+  transition: all 0.3s ease;
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+}
+
+/* Показываем кнопку только когда активен слайд письма */
+#slide5.active ~ .timecode-btn,
+.timecode-btn.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.timecode-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 30px rgba(255, 46, 136, 0.65);
+}
+
+/* ==== Модальное окно с видео ==== */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 10, 20, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.video-modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6);
+  transform: scale(0.85);
+  transition: transform 0.4s ease;
+  background: #000;
+}
+
+.video-modal.active .video-wrapper {
+  transform: scale(1);
+}
+
+.video-wrapper video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  border-radius: 20px;
+}
+
+.video-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  z-index: 10;
+  transition: background 0.3s;
+}
+
+.video-close:hover {
+  background: #ff2e88;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 500px) {
+  .timecode-btn {
+    bottom: 15px;
+    right: 15px;
+    padding: 10px 18px;
+    font-size: 0.85rem;
+  }
+  .video-close { width: 34px; height: 34px; font-size: 1rem; }
+}
